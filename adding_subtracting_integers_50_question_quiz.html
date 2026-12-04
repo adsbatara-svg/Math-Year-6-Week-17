@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adding and Subtracting Integers — 50-Question Quiz</title>
+<style>
+:root{--navy:#183153;--blue:#2563eb;--pale:#eff6ff;--ink:#1f2937;--muted:#64748b;--line:#dbe3ee;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+header{background:var(--navy);color:white;padding:28px 18px;text-align:center}header h1{margin:0 0 6px;font-size:clamp(23px,4vw,34px)}header p{margin:0;color:#dbeafe}
+main{max-width:900px;margin:24px auto;padding:0 16px 40px}.intro,.question,.results{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #0f172a0a}
+.details{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}.details span{background:var(--pale);padding:6px 10px;border-radius:20px}
+.question h3{font-size:17px;margin:0 0 12px}.number{color:var(--blue);font-weight:700;margin-right:6px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.option{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;cursor:pointer;background:#fff}
+.option:hover{background:var(--pale);border-color:#93c5fd}.option input{accent-color:var(--blue);width:17px;height:17px}
+.option.correct{border-color:var(--green);background:#f0fdf4}.option.wrong{border-color:var(--red);background:#fef2f2}
+.feedback{font-size:14px;font-weight:700;margin-top:9px}.good{color:var(--green)}.bad{color:var(--red)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.actions button{border:0;border-radius:9px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#e2e8f0;color:var(--ink)}
+.results{display:none}.results h2{margin:0 0 8px}.score{font-size:28px;font-weight:800;color:var(--navy)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+@media(max-width:560px){.options{grid-template-columns:1fr}.question{padding:15px}}
+@media print{body{background:white}header{background:white;color:black;padding:10px}header p{color:black}.intro,.question{box-shadow:none;break-inside:avoid}.actions,.results{display:none!important}.option{padding:5px}}
+</style>
+</head>
+<body>
+<header><h1>Adding and Subtracting Integers</h1><p>50-Question Multiple-Choice Quiz</p></header>
+<main>
+<section class="intro">
+  <div class="details"><span>50 questions</span><span>1 point each</span><span>Choose one answer per question</span></div>
+  <p><strong>Instructions:</strong> Read each question carefully. Select the correct answer from the four choices. When you finish, click <strong>Submit Answers</strong> to see your score and review the correct answers.</p>
+  <p><strong>Name:</strong> ______________________________ &nbsp; <strong>Date:</strong> ______________</p>
+</section>
+<form id="quiz"></form>
+<div class="actions">
+  <button class="primary" type="button" id="submit">Submit Answers</button>
+  <button class="secondary" type="button" onclick="window.print()">Print Quiz</button>
+  <button class="secondary" type="button" id="reset">Try Again</button>
+</div>
+<section class="results" id="results" aria-live="polite"></section>
+<footer>Mathematics • Integers • Addition and Subtraction</footer>
+</main>
+<script>
+const questions = [{"q": "What is 7 + 5?", "opts": ["10", "11", "12", "13"], "a": 2}, {"q": "What is −4 + 9?", "opts": ["−13", "−5", "5", "13"], "a": 2}, {"q": "What is 6 + (−8)?", "opts": ["−14", "−2", "2", "14"], "a": 1}, {"q": "What is −7 + (−3)?", "opts": ["−10", "−4", "4", "10"], "a": 0}, {"q": "What is 15 − 8?", "opts": ["−7", "6", "7", "23"], "a": 2}, {"q": "What is 4 − 11?", "opts": ["−7", "7", "15", "−15"], "a": 0}, {"q": "What is −6 − 5?", "opts": ["−11", "−1", "1", "11"], "a": 0}, {"q": "What is −9 − (−4)?", "opts": ["−13", "−5", "5", "13"], "a": 1}, {"q": "What is 12 + (−7)?", "opts": ["−19", "−5", "5", "19"], "a": 2}, {"q": "What is −13 + 6?", "opts": ["−19", "−7", "7", "19"], "a": 1}, {"q": "What is 8 − (−3)?", "opts": ["5", "−5", "11", "−11"], "a": 2}, {"q": "What is −5 − (−12)?", "opts": ["−17", "−7", "7", "17"], "a": 2}, {"q": "What is −14 + (−6)?", "opts": ["−20", "−8", "8", "20"], "a": 0}, {"q": "What is 18 + (−25)?", "opts": ["−43", "−7", "7", "43"], "a": 1}, {"q": "What is −20 + 13?", "opts": ["−33", "−7", "7", "33"], "a": 1}, {"q": "What is 9 − 16?", "opts": ["−25", "−7", "7", "25"], "a": 1}, {"q": "What is −11 − 7?", "opts": ["−18", "−4", "4", "18"], "a": 0}, {"q": "What is 16 − (−9)?", "opts": ["7", "−7", "25", "−25"], "a": 2}, {"q": "What is −18 − (−10)?", "opts": ["−28", "−8", "8", "28"], "a": 1}, {"q": "What is 24 + (−15)?", "opts": ["−39", "−9", "9", "39"], "a": 2}, {"q": "What is −32 + 17?", "opts": ["−49", "−15", "15", "49"], "a": 1}, {"q": "What is 27 − 35?", "opts": ["−62", "−8", "8", "62"], "a": 1}, {"q": "What is −26 − 14?", "opts": ["−40", "−12", "12", "40"], "a": 0}, {"q": "What is −19 + 28?", "opts": ["−47", "−9", "9", "47"], "a": 2}, {"q": "What is 35 − (−15)?", "opts": ["20", "−20", "50", "−50"], "a": 2}, {"q": "What is −42 − (−18)?", "opts": ["−60", "−24", "24", "60"], "a": 1}, {"q": "What is 56 + (−29)?", "opts": ["−85", "−27", "27", "85"], "a": 2}, {"q": "What is −37 + (−23)?", "opts": ["−60", "−14", "14", "60"], "a": 0}, {"q": "What is −48 + 65?", "opts": ["−113", "−17", "17", "113"], "a": 2}, {"q": "What is 72 − 90?", "opts": ["−162", "−18", "18", "162"], "a": 1}, {"q": "What is −55 − 25?", "opts": ["−80", "−30", "30", "80"], "a": 0}, {"q": "What is −63 − (−40)?", "opts": ["−103", "−23", "23", "103"], "a": 1}, {"q": "What is 84 + (−96)?", "opts": ["−180", "−12", "12", "180"], "a": 1}, {"q": "What is −75 + 38?", "opts": ["−113", "−37", "37", "113"], "a": 1}, {"q": "What is 100 − (−45)?", "opts": ["55", "−55", "145", "−145"], "a": 2}, {"q": "What is −90 − (−125)?", "opts": ["−215", "−35", "35", "215"], "a": 2}, {"q": "What is 14 + (−6) − 5?", "opts": ["3", "13", "−3", "−25"], "a": 0}, {"q": "What is −8 + 12 − 9?", "opts": ["−5", "5", "13", "−29"], "a": 0}, {"q": "What is 20 − 7 + (−18)?", "opts": ["−5", "5", "31", "−31"], "a": 0}, {"q": "What is −15 − 6 + 10?", "opts": ["−31", "−11", "1", "11"], "a": 1}, {"q": "What is 32 + (−14) − 25?", "opts": ["−7", "7", "21", "−71"], "a": 0}, {"q": "What is −24 + 16 − (−9)?", "opts": ["−17", "−1", "1", "17"], "a": 1}, {"q": "What is 45 − 60 + 22?", "opts": ["−37", "−7", "7", "37"], "a": 2}, {"q": "What is −50 + 18 − 12?", "opts": ["−80", "−44", "−20", "−8"], "a": 1}, {"q": "What is 17 − (−8) + (−30)?", "opts": ["−21", "−5", "21", "55"], "a": 0}, {"q": "What is −36 − (−20) + 11?", "opts": ["−67", "−27", "−5", "5"], "a": 2}, {"q": "The temperature was −3°C and rose by 8°C. What is the new temperature?", "opts": ["−11°C", "−5°C", "5°C", "11°C"], "a": 2}, {"q": "A diver is 12 m below sea level and rises 5 m. What is the diver's new position?", "opts": ["−17 m", "−7 m", "7 m", "17 m"], "a": 1}, {"q": "A bank account has a balance of −$15. A deposit of $22 is made. What is the new balance?", "opts": ["−$37", "−$7", "$7", "$37"], "a": 2}, {"q": "The temperature is 6°C and drops by 14°C. What is the new temperature?", "opts": ["−20°C", "−8°C", "8°C", "20°C"], "a": 1}];
+const letters = ["A","B","C","D"];
+const quiz = document.getElementById("quiz");
+questions.forEach((item,i)=>{
+  const section=document.createElement("section");
+  section.className="question";
+  section.id="question-"+i;
+  const heading=document.createElement("h3");
+  heading.innerHTML=`<span class="number">${i+1}.</span> ${item.q}`;
+  section.appendChild(heading);
+  const options=document.createElement("div"); options.className="options";
+  item.opts.forEach((opt,j)=>{
+    const label=document.createElement("label"); label.className="option";
+    label.innerHTML=`<input type="radio" name="q${i}" value="${j}"><span><strong>${letters[j]}.</strong> ${opt}</span>`;
+    options.appendChild(label);
+  });
+  section.appendChild(options);
+  const feedback=document.createElement("div"); feedback.className="feedback"; feedback.id="feedback-"+i;
+  section.appendChild(feedback); quiz.appendChild(section);
+});
+document.getElementById("submit").addEventListener("click",()=>{
+  let score=0, unanswered=0;
+  questions.forEach((item,i)=>{
+    const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+    const labels=document.querySelectorAll(`#question-${i} .option`);
+    labels.forEach((label,j)=>{
+      label.classList.remove("correct","wrong");
+      if(j===item.a) label.classList.add("correct");
+      if(chosen && Number(chosen.value)===j && j!==item.a) label.classList.add("wrong");
+    });
+    const fb=document.getElementById("feedback-"+i);
+    if(!chosen){unanswered++;fb.textContent=`Not answered. Correct answer: ${letters[item.a]}. ${item.opts[item.a]}`;fb.className="feedback bad";}
+    else if(Number(chosen.value)===item.a){score++;fb.textContent="Correct!";fb.className="feedback good";}
+    else{fb.textContent=`Incorrect. Correct answer: ${letters[item.a]}. ${item.opts[item.a]}`;fb.className="feedback bad";}
+  });
+  const results=document.getElementById("results");
+  results.style.display="block";
+  const percent=Math.round(score/questions.length*100);
+  results.innerHTML=`<h2>Your Results</h2><div class="score">${score} / ${questions.length} (${percent}%)</div><p>You left ${unanswered} question(s) unanswered.</p><p>${percent>=80?"Excellent work! Keep it up.":percent>=60?"Good effort! Review the questions you missed.":"Keep practising. Review the rules for adding and subtracting integers and try again."}</p>`;
+  results.scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  quiz.reset();
+  document.querySelectorAll(".option").forEach(x=>x.classList.remove("correct","wrong"));
+  document.querySelectorAll(".feedback").forEach(x=>{x.textContent="";x.className="feedback";});
+  const results=document.getElementById("results");results.style.display="none";results.innerHTML="";
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>
